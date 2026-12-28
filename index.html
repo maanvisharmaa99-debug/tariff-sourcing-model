@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backpack sourcing: China, Vietnam or India</title>
+<meta name="description" content="An interactive tariff and sourcing cost model for backpacks bought from China, Vietnam or India.">
+<meta name="claude:search" content="An interactive tariff and landed cost dashboard for US backpack imports from China, Vietnam and India. Type supplier quotes, drag China's tariff to find the break-even point, check the size exemption, and see what importers really paid from January 2025 to October 2026. Orange and graphite, with photos and two short videos.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <img class="hero-photo" src="backpacks.jpg" alt="A shop wall of colorful backpacks">
+  <div class="wrap hero-in">
+    <div class="brand">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#ff7a1a"/><path d="M18 13a6 6 0 0 1 12 0" fill="none" stroke="#1d2027" stroke-width="3.4" stroke-linecap="round"/><path d="M12 24a11 11 0 0 1 11-11h2a11 11 0 0 1 11 11v11a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4z" fill="#fff"/><path d="M17 28h14v7H17z" fill="#1d2027"/><path d="M19 21h10" stroke="#ff7a1a" stroke-width="3.2" stroke-linecap="round"/></svg>
+      <span>Backpack sourcing model</span>
+    </div>
+    <h1>Where should a US company buy its backpacks?</h1>
+    <p class="lead" data-draw="lead">–</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card slicers" aria-label="Slicers">
+    <div class="quotes"><p class="lab">Supplier quote per backpack</p><div class="fields">
+      <label><i class="dot China"></i>China<span class="money">$<input type="number" data-num="China" min="1" max="500" step="0.5" inputmode="decimal"></span></label>
+      <label><i class="dot Vietnam"></i>Vietnam<span class="money">$<input type="number" data-num="Vietnam" min="1" max="500" step="0.5" inputmode="decimal"></span></label>
+      <label><i class="dot India"></i>India<span class="money">$<input type="number" data-num="India" min="1" max="500" step="0.5" inputmode="decimal"></span></label></div></div>
+    <div><p class="lab">Show numbers for</p><div class="chips">
+      <button data-param="pick" data-value="China">China</button><button data-param="pick" data-value="Vietnam">Vietnam</button><button data-param="pick" data-value="India">India</button></div></div>
+    <div><p class="lab">Backpacks per order</p><div class="chips">
+      <button data-param="qty" data-value="500">500</button><button data-param="qty" data-value="5000">5,000</button><button data-param="qty" data-value="50000">50,000</button></div></div>
+    <div><p class="lab">Shipping per backpack</p><div class="chips">
+      <button data-param="ship" data-value="0.5">$0.50</button><button data-param="ship" data-value="1.03">$1.03</button><button data-param="ship" data-value="2">$2.00</button></div></div>
+    <div><p class="lab">China size exemption</p><div class="chips">
+      <button data-param="exempt" data-value="no">Doesn’t apply</button><button data-param="exempt" data-value="yes">Applies</button></div></div>
+    <div class="s-reset"><button class="reset">Reset all</button></div>
+    <p class="note">The quotes, shipping and order size are examples. Type real ones to use this for a real order.</p>
+  </section>
+
+  <section class="kpis" aria-label="Key numbers for the chosen country. Click one to compare all three countries.">
+    <button class="kpi" data-metric="tie"><span>Highest quote that ties with China</span><strong data-draw="m_tie">–</strong></button>
+    <button class="kpi" data-metric="landed"><span>Full cost per backpack</span><strong data-draw="m_landed">–</strong></button>
+    <button class="kpi" data-metric="tariff"><span>US tariff</span><strong data-draw="m_tariff">–</strong></button>
+    <button class="kpi" data-metric="saving"><span>Saving per backpack against China</span><strong data-draw="m_saving">–</strong></button>
+    <button class="kpi" data-metric="payback"><span>Backpacks to earn back $2,500 setup</span><strong data-draw="m_payback">–</strong></button>
+    <button class="kpi" data-metric="order"><span>Cost of the whole order</span><strong data-draw="m_order">–</strong></button>
+  </section>
+
+  <section class="card even" id="break-even">
+    <div class="head"><div><h2>At what tariff does China win again?</h2><p class="sub">Drag the China dot, or use the sliders. Where the lines cross, both countries cost the same.</p></div>
+      <p class="verdict" data-draw="verdict" aria-live="polite">–</p></div>
+    <div class="chart" data-draw="evenChart"></div>
+    <div class="sliders">
+      <label><span>China’s total tariff <b data-draw="chinaRate">–</b></span><input type="range" min="0" max="80" step="0.1" data-range="china" class="r-China"></label>
+      <label><span>Extra tariff on Vietnam <b data-draw="vietRate">–</b></span><input type="range" min="0" max="40" step="1" data-range="viet" class="r-Vietnam"></label>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="card" id="compare"><h2 data-draw="metricName">–</h2><p class="sub">Click a number above to change this. Click a bar to choose a country.</p><div class="chart" data-draw="metricBars"></div></div>
+    <div class="card" id="parts"><h2>What makes up the cost</h2><p class="sub">One backpack, delivered to the US.</p><p class="keys"><span><i style="background:#c9cdd6"></i>Quote</span><span><i style="background:#7d8494"></i>Shipping</span><span><i style="background:#ff7a1a"></i>Tariff</span><span><i style="background:#1d2027"></i>Customs fees</span></p><div class="chart" data-draw="partsBars"></div></div>
+  </section>
+
+  <section class="film" id="ten-dollars">
+    <video src="ten-dollar-backpack.mp4" poster="ten-dollar-backpack.jpg" muted loop playsinline controls preload="metadata" aria-label="Explainer: the same ten dollar backpack costs $16.59 from China, $14.09 from Vietnam and $13.84 from India"></video>
+    <div><h2>Same $10 backpack, three different costs</h2><p>The factory price and the shipping are the same in this example. The tariff makes the difference.</p></div>
+  </section>
+
+  <section class="size" id="size-check">
+    <div><h2>Some Chinese backpacks skip the 25% tariff</h2>
+      <p>The bag has to fit a set size range and enter the US by January 9, 2027. Check yours.</p>
+      <div class="fields">
+        <label>Height, cm<input type="number" data-size="h" min="1" max="200" value="43"></label>
+        <label>Width, cm<input type="number" data-size="w" min="1" max="200" value="30"></label>
+        <label>Depth, cm<input type="number" data-size="d" min="1" max="200" value="14"></label>
+      </div>
+      <label class="check"><input type="checkbox" id="in-time"> It enters the US by January 9, 2027</label>
+      <p class="answer" id="size-answer" aria-live="polite"></p>
+      <button class="apply" id="size-apply">Use this in the dashboard</button>
+      <p class="fine">Allowed: 35–75 cm high, 19–34 cm wide, 5–26 cm deep, made of man-made fiber.</p></div>
+    <img src="daypacks.jpg" alt="Small daypacks hanging in a shop">
+  </section>
+
+  <section class="real card" id="map">
+    <div class="head"><div><h2>What US importers really paid</h2><p class="sub">Government import data. Thicker lines mean a higher number. Click a country to choose it.</p></div>
+      <div class="stack"><div class="chips" role="group" aria-label="Measure"><button data-param="view" data-value="rate">Tariff paid</button><button data-param="view" data-value="value">Spending</button><button data-param="view" data-value="bags">Backpacks</button><button data-param="view" data-value="shipping">Shipping</button></div>
+      <div class="chips" role="group" aria-label="Period"><button data-param="period" data-value="2025">Jan–Oct 2025</button><button data-param="period" data-value="2026">Jan–Oct 2026</button><button data-param="period" data-value="all">All 22 months</button></div></div></div>
+    <div class="chart" data-draw="mapChart"></div>
+  </section>
+
+  <section class="card" id="trend">
+    <h2 data-draw="trendName">–</h2><p class="sub">January 2025 to October 2026. Point at a month to read it.</p>
+    <div class="chart" data-draw="trendChart"></div>
+  </section>
+
+  <section class="film dark" id="flow">
+    <div><h2>22 months of backpacks in 25 seconds</h2><p>Each dot is 100,000 real backpacks heading to the US. Watch the tariffs jump in 2025. Dots follow simple curves, not real routes.</p></div>
+    <video src="backpacks-to-us.mp4" poster="backpacks-to-us.jpg" muted loop playsinline controls preload="metadata" aria-label="Animated map of backpacks moving from China, Vietnam and India to the US, January 2025 to October 2026, with the tariff paid each month"></video>
+  </section>
+
+  <section class="card" id="scorecard">
+    <h2>Country scorecard</h2><p class="sub">The first three numbers use your inputs. The rest are import data for <span data-draw="periodName">–</span>. Click a row to choose a country.</p>
+    <div class="scroll"><table><thead><tr><th>Country</th><th>Tariff in model</th><th>Full cost</th><th>Ties with China at</th><th>Tariff paid</th><th>Spending</th><th>Backpacks</th><th>Average price</th><th>Shipping</th></tr></thead><tbody data-draw="rows"></tbody></table></div>
+    <p class="fine">Don’t compare average prices between countries. Each one mixes cheap and expensive bags.</p>
+  </section>
+
+  <section class="advice" id="advice">
+    <img src="port.jpg" alt="Stacked shipping containers and red cranes at a port">
+    <div><h2>What to do</h2>
+      <ol>
+        <li><b>Measure the bag first.</b> If it fits the size range and arrives in time, China’s tariff falls from 55.1% to 30.1%, the same as Vietnam’s.</li>
+        <li><b>If it doesn’t, ask Vietnam and India for quotes.</b> Against a $10 China quote, Vietnam can charge up to $11.91 and India up to $12.15 before China is cheaper.</li>
+        <li><b>Check India’s capacity.</b> It shipped only about 2% of these three countries’ backpacks in 2026.</li>
+        <li><b>Watch two dates.</b> The China exemption ends January 9, 2027, unless extended. A US decision on Vietnam is due by February 28, 2027.</li>
+      </ol></div>
+  </section>
+
+  <details class="card notes"><summary>How this was worked out</summary>
+    <ul>
+      <li>Full cost = quote + shipping + tariff + customs fees. The tariff is charged on the quote.</li>
+      <li>Tariffs, checked December 28, 2026: 17.6% for every country, plus 12.5% for China and Vietnam or 10% for India, plus 25% for China.</li>
+      <li>Customs fees: 0.3464% of the order ($34.58 minimum, $670.86 maximum) plus a 0.125% harbor fee.</li>
+      <li>Shipping starts at $1.03, which is China’s 2026 average of 10.3% on a $10 bag. It is the same for all three, because it is the same bag.</li>
+      <li>The $2,500 setup cost for a new supplier is an example. It isn’t added to the cost per backpack.</li>
+      <li>Not included: quality, delivery time, broker fees and trucking inside the US.</li>
+      <li>In October 2026, importers paid 29.9% on Vietnam and 27.3% on India, close to the rates used here. China was 42.7%, likely because some bags use the size exemption.</li>
+    </ul></details>
+  <footer>
+    <p>Data: USITC DataWeb, US imports of man-made fiber backpacks (code 4202.92.31.20), downloaded December 28, 2026. Rules: Federal Register 91 FR 47318, 91 FR 48398 and 91 FR 72610. Independent portfolio project, not affiliated with any company, brand or agency shown. Tariffs change often, so confirm with a customs broker.</p>
+    <p>Photos: <a href="https://commons.wikimedia.org/wiki/File:Backpacks_in_Quebec.jpg">backpack wall</a> by Wilfredo Rodríguez (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cropped); <a href="https://commons.wikimedia.org/wiki/File:Cranes_at_the_Port_of_Halifax_(Nova_Scotia).jpg">port</a> by Quintin Soloviev (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cropped); <a href="https://commons.wikimedia.org/wiki/File:Fj%C3%A4llr%C3%A4ven_backpacks_for_sale.jpg">daypacks</a> by Mattes (<a href="https://creativecommons.org/licenses/by/2.0/de/deed.en">CC BY 2.0 DE</a>, cropped). Photos are illustrative. Map: Natural Earth.</p>
+  </footer>
+</main>
+<script src="d3.min.js"></script>
+<script src="topojson-client.min.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>
